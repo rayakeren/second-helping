@@ -1,0 +1,109 @@
+{
+  "id": "s3_corridor",
+  "background": "BG_corridor",
+  "start": "n1",
+  "nextScene": "s4_midnight",
+  "nodes": [
+    {
+      "id": "n1",
+      "text": "Kamu minta izin sebentar dan melangkah ke koridor yang remang. Dari sini kamu bisa ke dapur, ke tangga, atau kembali.",
+      "choices": [
+        {
+          "text": "Pergi ke dapur",
+          "action": "ask",
+          "cost": 1,
+          "effects": { "suspicion": 1 },
+          "next": "n2"
+        },
+        {
+          "text": "Naik ke tangga lantai dua",
+          "action": "ask",
+          "cost": 1,
+          "effects": { "suspicion": 2 },
+          "next": "n7"
+        },
+        {
+          "text": "Kembali ke aula",
+          "action": "listen",
+          "cost": 0,
+          "effects": { "calm": 1 },
+          "next": "n10"
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "speaker": "Sela",
+      "sprite": "Sela_neutral",
+      "text": "Maaf, Anda tidak seharusnya di sini. Saya hanya menyiapkan hidangan penutup.",
+      "choices": [
+        {
+          "text": "Dengarkan",
+          "action": "listen",
+          "cost": 0,
+          "effects": { "calm": 1 },
+          "next": "n3"
+        },
+        {
+          "text": "Tanya apa yang dia dengar di meja",
+          "action": "ask",
+          "cost": 1,
+          "effects": { "suspicion": 1 },
+          "next": "n4"
+        },
+        {
+          "text": "[Petunjuk] Kamu ingat semua malam ini, Sela",
+          "action": "useClue",
+          "cost": 1,
+          "effects": { "calm": -2 },
+          "requiresClue": "sela_remembers",
+          "giveClue": "sela_ally",
+          "clueLabel": "Sela mau membantu",
+          "next": "n5"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "text": "Sela menunduk dan terus menata piring. Kamu kembali ke koridor sebelum ada yang melihat."
+    },
+    {
+      "id": "n4",
+      "speaker": "Sela",
+      "sprite": "Sela_neutral",
+      "text": "Pelayan tidak mendengar apa-apa, Tuan, Nyonya. Silakan kembali sebelum ada yang mencari Anda.",
+      "next": "n3"
+    },
+    {
+      "id": "n5",
+      "speaker": "Sela",
+      "sprite": "Sela_neutral",
+      "text": "Kamu juga? Sudah lama tidak ada yang menyebutnya. Baiklah. Nanti, di tengah malam, aku berdiri di sisimu.",
+      "next": "n6"
+    },
+    {
+      "id": "n6",
+      "text": "Untuk pertama kalinya malam ini, bahu Sela turun sedikit, seolah beban lama berpindah tangan."
+    },
+    {
+      "id": "n7",
+      "text": "Di puncak tangga, lampu mati. Sebuah bayangan membungkuk di depan pintu ruang kerja, tangannya sibuk di antara laci.",
+      "next": "n8"
+    },
+    {
+      "id": "n8",
+      "speaker": "Mr. Orlan",
+      "sprite": "Orlan_neutral",
+      "text": "Kamu. Siapa yang ngundang kamu ke atas? Dengar, aku nggak pernah ada di sini. Paham?",
+      "next": "n9"
+    },
+    {
+      "id": "n9",
+      "text": "Orlan menutup laci dan menyusulmu turun dengan senyum tipis. Kamu tahu undangannya tidak sepenuhnya asli."
+    },
+    {
+      "id": "n10",
+      "text": "Kamu kembali ke aula. Lilin sudah memendek, dan jam di dinding menunjukkan hampir tengah malam."
+    }
+  ]
+}

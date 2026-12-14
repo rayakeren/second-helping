@@ -1,0 +1,90 @@
+{
+  "id": "s1_arrival",
+  "background": "BG_dining_hall",
+  "start": "n1",
+  "nextScene": "s2_first_course",
+  "nodes": [
+    {
+      "id": "n1",
+      "text": "Pintu besar terbuka sebelum kamu sempat mengetuk. Aula makan menyala oleh lilin, dan meja panjang sudah ditata untuk lima orang.",
+      "textSeen": "Pintu terbuka sebelum kamu mengetuk. Lilin menyala, meja sudah ditata untuk lima orang.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Madame Veris",
+      "sprite": "Veris_neutral",
+      "text": "Selamat datang! Aku Madame Veris. Kita belum pernah bertemu, bukan? Aku pasti ingat wajah semenarik ini.",
+      "textSeen": "Madame Veris menyambutmu seolah kalian belum pernah bertemu.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "text": "Di kepala meja duduk Mr. Orlan. Dr. Hanu merapikan sarung tangannya. Seorang pelayan bernama Sela berdiri diam di dekat botol anggur.",
+      "textSeen": "Orlan di kepala meja, Hanu di sisinya, Sela dengan botol anggur.",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "speaker": "Mr. Orlan",
+      "sprite": "Orlan_neutral",
+      "text": "Duduk aja. Aku nggak suka nunggu, apalagi sama orang yang nggak jelas gunanya.",
+      "textSeen": "Orlan menyuruhmu duduk, dingin seperti biasa.",
+      "next": "n5"
+    },
+    {
+      "id": "n5",
+      "speaker": "Dr. Hanu",
+      "sprite": "Hanu_neutral",
+      "text": "Selamat malam. Hanu, dokter keluarga. Tenang saja, malam ini saya tidak bekerja. Saya hanya datang untuk makan.",
+      "textSeen": "Dr. Hanu memperkenalkan diri dengan ramah.",
+      "next": "n6"
+    },
+    {
+      "id": "n6",
+      "speaker": "Sela",
+      "sprite": "Sela_neutral",
+      "text": "Anggur untuk Anda? Kursi di sebelah kiri masih kosong, silakan.",
+      "textSeen": "Sela menuangkan anggur dan menunjuk kursimu.",
+      "next": "n7"
+    },
+    {
+      "id": "n7",
+      "speaker": "Madame Veris",
+      "sprite": "Veris_neutral",
+      "text": "Nah, kamu sudah duduk. Sekarang katakan, apa yang ingin kamu ketahui tentang rumah kami?",
+      "textSeen": "Veris bertanya apa yang ingin kamu ketahui.",
+      "choices": [
+        {
+          "text": "Dengarkan",
+          "action": "listen",
+          "cost": 0,
+          "effects": { "calm": 1 },
+          "next": "n9"
+        },
+        {
+          "text": "Tanya soal jamuan sebelumnya",
+          "action": "ask",
+          "cost": 1,
+          "effects": { "suspicion": 1 },
+          "giveClue": "veris_food",
+          "clueLabel": "Veris mengalihkan ke makanan",
+          "next": "n8"
+        }
+      ]
+    },
+    {
+      "id": "n8",
+      "speaker": "Madame Veris",
+      "sprite": "Veris_neutral",
+      "text": "Jamuan sebelumnya? Ah, sudahlah. Kamu pasti lapar. Cobalah roti panggang ini, resep keluargaku sejak lama.",
+      "textSeen": "Veris menjawab dengan menawarkan roti panggang.",
+      "next": "n9"
+    },
+    {
+      "id": "n9",
+      "text": "Piring-piring mulai berdatangan dan percakapan mengalir pelan. Malam baru saja dimulai.",
+      "textSeen": "Piring berdatangan. Malam baru dimulai."
+    }
+  ]
+}

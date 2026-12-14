@@ -1,0 +1,138 @@
+{
+  "id": "s4_midnight",
+  "background": "BG_dining_hall",
+  "start": "n1",
+  "nodes": [
+    {
+      "id": "n1",
+      "text": "Jam besar berdentang. Satu, dua, tiga. Semua percakapan berhenti, dan kamu menghitung sampai dua belas.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "text": "Dentang terakhir menggantung di udara. Madame Veris bangkit separuh dari kursinya, lalu jatuh ke meja. Gelas pecah.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Dr. Hanu",
+      "sprite": "Hanu_neutral",
+      "text": "Sinkop akut! Jangan ada yang menyentuhnya. Tolong semuanya mundur.",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "text": "Ruangan membeku. Hanya Sela yang bergerak, mendekat ke sisimu tanpa suara. Semua mata tertuju pada tubuh Veris.",
+      "choices": [
+        {
+          "text": "Dengarkan",
+          "action": "listen",
+          "cost": 0,
+          "effects": { "calm": 1 },
+          "giveClue": "sela_remembers",
+          "clueLabel": "Sela ingat pengulangan",
+          "next": "n5"
+        },
+        {
+          "text": "[Petunjuk] Hadapi Dr. Hanu soal resepnya",
+          "action": "useClue",
+          "cost": 1,
+          "effects": { "calm": -2 },
+          "requiresClue": "hanu_medicine",
+          "next": "n6"
+        },
+        {
+          "text": "[Petunjuk] Panggil Veris soal makanan",
+          "action": "useClue",
+          "cost": 1,
+          "effects": { "calm": -2 },
+          "requiresClue": "veris_food",
+          "next": "n7"
+        },
+        {
+          "text": "[Petunjuk] Minta Sela berdiri bersamamu",
+          "action": "useClue",
+          "cost": 1,
+          "effects": { "calm": -2 },
+          "requiresClue": "sela_ally",
+          "next": "n8"
+        }
+      ]
+    },
+    {
+      "id": "n5",
+      "speaker": "Sela",
+      "sprite": "Sela_neutral",
+      "text": "Jangan terkejut, ini sudah terjadi berkali-kali. Malam ini akan mengulang, dan aku akan menuang anggur lagi.",
+      "endTitle": "Ending Netral: Malam yang Sama",
+      "endText": "Kamu mendengar bisikan itu, dan dunia menggelap seperti lilin yang ditiup. Pintu besar terbuka sebelum kamu sempat mengetuk.",
+      "breaksLoop": false
+    },
+    {
+      "id": "n6",
+      "speaker": "Dr. Hanu",
+      "sprite": "Hanu_neutral",
+      "text": "Aku meresepkannya, ya. Atas permintaannya sendiri. Dia memintaku, dan aku tidak sanggup menolaknya.",
+      "endTitle": "Ending Parsial: Resep Terakhir",
+      "endText": "Pengakuan itu menggantung di meja. Kamu tahu siapa yang memegang botol obat, tapi belum tahu mengapa Veris memintanya.",
+      "breaksLoop": false
+    },
+    {
+      "id": "n7",
+      "speaker": "Madame Veris",
+      "sprite": "Veris_neutral",
+      "text": "Kamu tahu aku selalu menawarkan makanan. Karena kalau ada piring, tidak ada yang bertanya aku pernah mati di meja ini.",
+      "endTitle": "Ending Parsial: Piring yang Sama",
+      "endText": "Veris tersenyum lemah, lalu terdiam. Kamu mendapat setengah jawaban, tapi pengulangan malam masih belum patah.",
+      "breaksLoop": false
+    },
+    {
+      "id": "n8",
+      "speaker": "Sela",
+      "sprite": "Sela_neutral",
+      "text": "Aku berdiri di sini bersamanya. Tuan Orlan, Dokter, kalian semua. Sudah waktunya ada yang bicara jujur.",
+      "choices": [
+        {
+          "text": "Dengarkan",
+          "action": "listen",
+          "cost": 0,
+          "effects": { "calm": 1 },
+          "next": "n11"
+        },
+        {
+          "text": "[Petunjuk] Ungkap resep Dr. Hanu",
+          "action": "useClue",
+          "cost": 1,
+          "effects": { "calm": -2 },
+          "requiresClue": "hanu_medicine",
+          "next": "n9"
+        }
+      ]
+    },
+    {
+      "id": "n9",
+      "speaker": "Dr. Hanu",
+      "sprite": "Hanu_neutral",
+      "text": "Veris sendiri yang memintanya. Katanya itu satu-satunya cara agar malam ini berhenti. Dan dia akan mengulang selamanya.",
+      "next": "n10"
+    },
+    {
+      "id": "n10",
+      "speaker": "Madame Veris",
+      "sprite": "Veris_neutral",
+      "text": "Cukup. Aku lelah menjadi tuan rumah yang sama setiap malam. Biarkan malam ini berakhir.",
+      "endTitle": "Ending Sejati: Hidangan Terakhir",
+      "endText": "Jam berhenti berdentang. Untuk pertama kalinya, pagi datang ke rumah itu, dan kamu melihatnya bersama semua orang.",
+      "breaksLoop": true
+    },
+    {
+      "id": "n11",
+      "speaker": "Sela",
+      "sprite": "Sela_neutral",
+      "text": "Aku sudah lama berhenti mencoba. Bahkan berdiri di sisimu, aku tidak cukup sendirian untuk mengubah apa pun.",
+      "endTitle": "Ending Parsial: Satu Suara",
+      "endText": "Sela menunduk, dan para tamu perlahan kembali duduk. Satu suara tidak cukup, dan malam kembali dari awal.",
+      "breaksLoop": false
+    }
+  ]
+}

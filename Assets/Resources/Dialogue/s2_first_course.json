@@ -1,0 +1,100 @@
+{
+  "id": "s2_first_course",
+  "background": "BG_dining_hall",
+  "start": "n1",
+  "nextScene": "s3_corridor",
+  "nodes": [
+    {
+      "id": "n1",
+      "text": "Sup labu dihidangkan dalam mangkuk porselen. Uapnya naik tipis, dan sendok-sendok perak berdenting pelan.",
+      "textSeen": "Sup labu dihidangkan. Sendok perak berdenting.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Mr. Orlan",
+      "sprite": "Orlan_neutral",
+      "text": "Veris, soal tanah di sisi timur. Bahas sekarang aja, semua orang ada di sini. Dokter pasti setuju, kan?",
+      "textSeen": "Orlan membahas tanah di sisi timur dan mengarahkan meja.",
+      "next": "n3"
+    },
+    {
+      "id": "n3",
+      "speaker": "Dr. Hanu",
+      "sprite": "Hanu_neutral",
+      "text": "Secara klinis, gagasan itu cukup rasional, Tuan Orlan. Seperti nadi Nyonya yang bradikardia ringan malam ini.",
+      "textSeen": "Hanu menjawab dengan istilah medis yang berbelit.",
+      "next": "n4"
+    },
+    {
+      "id": "n4",
+      "speaker": "Dr. Hanu",
+      "sprite": "Hanu_neutral",
+      "text": "Tas ini? Hanya perlengkapan rutin. Beberapa sediaan profilaksis, tidak lebih.",
+      "textSeen": "Hanu menjaga tas kulitnya di dekat kakinya.",
+      "choices": [
+        {
+          "text": "Dengarkan",
+          "action": "listen",
+          "cost": 0,
+          "effects": { "calm": 1 },
+          "next": "n6"
+        },
+        {
+          "text": "Tanya soal obat di tasnya",
+          "action": "ask",
+          "cost": 1,
+          "effects": { "suspicion": 2 },
+          "giveClue": "hanu_medicine",
+          "clueLabel": "Resep Hanu untuk Veris",
+          "next": "n5"
+        }
+      ]
+    },
+    {
+      "id": "n5",
+      "speaker": "Dr. Hanu",
+      "sprite": "Hanu_neutral",
+      "text": "Sediaan glikosida dengan sedatif ringan, dosis titrasi. Untuk Madame Veris saja. Selebihnya tidak relevan bagi tamu.",
+      "textSeen": "Hanu mengaku membawa sediaan khusus untuk Veris.",
+      "next": "n6"
+    },
+    {
+      "id": "n6",
+      "speaker": "Madame Veris",
+      "sprite": "Veris_neutral",
+      "text": "Kalian terlalu serius. Sup ini hangat, dan roti di sana masih panas. Siapa yang mau tambah?",
+      "textSeen": "Veris mencoba mencairkan suasana dengan makanan.",
+      "choices": [
+        {
+          "text": "Dengarkan",
+          "action": "listen",
+          "cost": 0,
+          "effects": { "calm": 1 },
+          "next": "n8"
+        },
+        {
+          "text": "[Petunjuk] Kamu selalu menawarkan makanan",
+          "action": "useClue",
+          "cost": 1,
+          "effects": { "calm": -2 },
+          "requiresClue": "veris_food",
+          "next": "n7"
+        }
+      ]
+    },
+    {
+      "id": "n7",
+      "speaker": "Madame Veris",
+      "sprite": "Veris_neutral",
+      "text": "Aku? Tidak, aku hanya... tuan rumah yang baik. Ah, serbetku jatuh. Tunggu sebentar.",
+      "textSeen": "Veris salah tingkah dan mencari serbetnya.",
+      "next": "n8"
+    },
+    {
+      "id": "n8",
+      "text": "Hidangan pertama selesai. Sela mulai membereskan piring tanpa sepatah kata pun.",
+      "textSeen": "Hidangan pertama selesai. Sela membereskan piring."
+    }
+  ]
+}
