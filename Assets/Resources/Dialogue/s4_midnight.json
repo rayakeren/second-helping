@@ -5,11 +5,13 @@
   "nodes": [
     {
       "id": "n1",
+      "sfx": "SFX_Clock",
       "text": "Jam besar berdentang. Satu, dua, tiga. Semua percakapan berhenti, dan kamu menghitung sampai dua belas.",
       "next": "n2"
     },
     {
       "id": "n2",
+      "sfx": "SFX_Glass",
       "text": "Dentang terakhir menggantung di udara. Madame Veris bangkit separuh dari kursinya, lalu jatuh ke meja. Gelas pecah.",
       "next": "n3"
     },

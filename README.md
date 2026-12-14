@@ -25,7 +25,7 @@ Proyek mata kuliah Workshop Kecerdasan Buatan Generatif untuk Game, PENS.
 | `Assets/Art/Characters` | Sprite tamu (Fooocus, background dihapus) |
 | `Assets/Art/Backgrounds` | Background adegan |
 | `Assets/Art/UI` | Ikon dan elemen UI |
-| `Assets/Audio/Music`, `Assets/Audio/SFX` | BGM dan efek suara |
+| `Assets/Resources/Audio` | Musik latar (Suno) dan efek suara (ElevenLabs), dimuat lewat nama file; node dialog bisa memutar efek dengan field `"sfx"` |
 | `Assets/Resources/Dialogue` | Naskah dialog per adegan (JSON) |
 | `Assets/Scripts` | Kode game |
 | `Assets/Scenes` | Scene |

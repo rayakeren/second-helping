@@ -46,6 +46,12 @@ namespace SecondHelping
         [SerializeField] Button endingButton;
         [SerializeField] Text endingButtonLabel;
 
+        [Header("Audio")]
+        [SerializeField] string musicClip = "Music_CandlelitMansion";
+        [SerializeField] string clickClip = "SFX_Click";
+        [SerializeField, Range(0f, 1f)] float musicVolume = 0.35f;
+        [SerializeField, Range(0f, 1f)] float effectsVolume = 0.9f;
+
         readonly GameState state = new();
         readonly Dictionary<string, SceneData> sceneCache = new();
         readonly Dictionary<string, Sprite> spriteLookup = new();
@@ -61,9 +67,12 @@ namespace SecondHelping
         bool restartFully;
         Coroutine typing;
         Coroutine toast;
+        GameAudio sound;
 
         void Awake()
         {
+            sound = new GameAudio(gameObject, musicVolume, effectsVolume);
+
             foreach (var s in sprites)
                 if (s != null) spriteLookup[s.name] = s;
 
@@ -73,10 +82,15 @@ namespace SecondHelping
             toastText.gameObject.SetActive(false);
         }
 
-        void Start() => StartNight();
+        void Start()
+        {
+            sound.PlayMusic(musicClip);
+            StartNight();
+        }
 
         void StartNight()
         {
+            sound.StopEffects();
             state.StartNight();
             endingPanel.SetActive(false);
             RefreshHud();
@@ -129,6 +143,7 @@ namespace SecondHelping
             string key = sceneId + "/" + node.id;
             bool seenBefore = state.HasSeen(key);
             state.MarkSeen(key);
+            sound.PlayEffect(node.sfx);
 
             bool hasSpeaker = !string.IsNullOrEmpty(node.speaker);
             speakerPlate.SetActive(hasSpeaker);
@@ -230,6 +245,7 @@ namespace SecondHelping
         void OnChoicePicked(ChoiceData choice)
         {
             ClearChoices();
+            sound.PlayEffect(clickClip, 0.6f);
 
             string newClue = state.Apply(choice);
             RefreshHud();
@@ -271,6 +287,7 @@ namespace SecondHelping
         {
             if (restartFully) state.ResetAll();
             StartNight();
+            sound.PlayEffect(clickClip, 0.6f);
         }
 
         void RefreshHud()

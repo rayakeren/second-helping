@@ -24,6 +24,7 @@ namespace SecondHelping
         public string text;
         public string textSeen;    // short version, shown if this node was seen in an earlier night
         public string next;
+        public string sfx;         // optional sound effect in Resources/Audio, played when the node appears
         public ChoiceData[] choices;
 
         // Ending: if endTitle is set, clicking past this node ends the night.

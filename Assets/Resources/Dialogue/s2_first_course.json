@@ -6,6 +6,7 @@
   "nodes": [
     {
       "id": "n1",
+      "sfx": "SFX_Plates",
       "text": "Sup labu dihidangkan dalam mangkuk porselen. Uapnya naik tipis, dan sendok-sendok perak berdenting pelan.",
       "textSeen": "Sup labu dihidangkan. Sendok perak berdenting.",
       "next": "n2"
@@ -93,6 +94,7 @@
     },
     {
       "id": "n8",
+      "sfx": "SFX_Plates",
       "text": "Hidangan pertama selesai. Sela mulai membereskan piring tanpa sepatah kata pun.",
       "textSeen": "Hidangan pertama selesai. Sela membereskan piring."
     }
