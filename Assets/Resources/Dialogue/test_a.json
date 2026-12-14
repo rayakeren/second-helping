@@ -1,0 +1,42 @@
+{
+  "id": "test_a",
+  "background": "BG_dining_hall",
+  "start": "n1",
+  "nextScene": "test_b",
+  "nodes": [
+    {
+      "id": "n1",
+      "text": "[TEST] Kamu tiba di rumah Madame Veris. Aula makan sudah terang dan meja sudah tertata.",
+      "textSeen": "[TEST] Aula yang sama lagi. Kamu ingat semua ini.",
+      "next": "n2"
+    },
+    {
+      "id": "n2",
+      "speaker": "Madame Veris",
+      "sprite": "Veris_neutral",
+      "text": "Selamat datang! Silakan duduk, hidangan pertama sebentar lagi siap.",
+      "textSeen": "Selamat datang! (Kalimatnya sama persis seperti malam sebelumnya.)",
+      "choices": [
+        { "text": "Dengarkan", "action": "listen", "effects": { "calm": 1 }, "next": "n3" },
+        {
+          "text": "Tanya soal jamuan sebelumnya", "action": "ask", "cost": 1,
+          "effects": { "suspicion": 1 },
+          "giveClue": "veris_food", "clueLabel": "Veris mengalihkan ke makanan",
+          "next": "n4"
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "speaker": "Madame Veris",
+      "sprite": "Veris_neutral",
+      "text": "Cobalah supnya nanti, itu resep keluarga kami."
+    },
+    {
+      "id": "n4",
+      "speaker": "Madame Veris",
+      "sprite": "Veris_neutral",
+      "text": "Jamuan sebelumnya? Ah, kamu harus mencoba supnya dulu."
+    }
+  ]
+}

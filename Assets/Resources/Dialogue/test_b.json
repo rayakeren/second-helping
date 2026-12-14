@@ -1,0 +1,41 @@
+{
+  "id": "test_b",
+  "background": "BG_dining_hall",
+  "start": "m1",
+  "nodes": [
+    {
+      "id": "m1",
+      "text": "[TEST] Jam berdentang dua belas kali.",
+      "next": "m2"
+    },
+    {
+      "id": "m2",
+      "speaker": "Sela",
+      "sprite": "Sela_neutral",
+      "text": "Tamu yang terhormat, sebaiknya Anda tetap di kursi.",
+      "choices": [
+        { "text": "Diam saja", "action": "listen", "effects": { "calm": 1 }, "next": "m_neutral" },
+        {
+          "text": "[Petunjuk] Veris selalu mengalihkan ke makanan", "action": "useClue", "cost": 1,
+          "requiresClue": "veris_food", "effects": { "calm": -2 },
+          "next": "m_true"
+        }
+      ]
+    },
+    {
+      "id": "m_neutral",
+      "text": "[TEST] Lampu padam. Ketika menyala lagi, kamu kembali berdiri di depan pintu.",
+      "endTitle": "Ending Netral",
+      "endText": "Tidak ada yang berubah. Tapi apa yang kamu ketahui tetap kamu ingat."
+    },
+    {
+      "id": "m_true",
+      "speaker": "Sela",
+      "sprite": "Sela_neutral",
+      "text": "Anda juga menyadarinya... Akhirnya ada yang mengerti.",
+      "endTitle": "Pengulangan Patah",
+      "endText": "[TEST] Ending sejati.",
+      "breaksLoop": true
+    }
+  ]
+}
