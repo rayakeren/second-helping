@@ -695,6 +695,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SecondHelping.DialogueRunner
   firstScene: s1_arrival
   sprites:
+  - {fileID: 21300000, guid: 6aa113431882a0c43b0035c8d578206e, type: 3}
   - {fileID: 21300000, guid: 6a1ec30e9f14c994880959dccf8e6864, type: 3}
   - {fileID: 21300000, guid: 7b64f81530fe042498c18fe9c4395501, type: 3}
   - {fileID: 21300000, guid: a00798dee05fbb54a9f8af99b8323ff9, type: 3}
